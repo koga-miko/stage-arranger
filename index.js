@@ -13,7 +13,10 @@ if (!process.env.PORT) {
     })
   );
 }
-app.use(express.json());
+// Render等のリバースプロキシ配下で実クライアントIPを取得するため
+app.set("trust proxy", 1);
+app.use(express.json({ limit: "1mb" }));
+app.get("/healthz", (req, res) => res.status(200).send("ok"));
 
 const routes = require("express").Router();
 app.use("/api/v1", routes);
@@ -40,12 +43,13 @@ app.get("/*", (req, res) => {
 });
 
 //DB接続
-try {
-  mongoose.connect(process.env.MONGODB_URL);
-  console.log("DBと接続中");
-} catch {
-  console.log(error);
-}
+mongoose
+  .connect(process.env.MONGODB_URL)
+  .then(() => console.log("DBと接続しました"))
+  .catch((error) => {
+    console.error("DB接続に失敗しました", error);
+    process.exit(1);
+  });
 
 app.listen(PORT, () => {
   console.log(`ローカルサーバー起動中・・・PORT=${PORT}`);

@@ -1,0 +1,23 @@
+# Render Blueprint（無料Webサービス）
+# フロントは frontend/build をコミット済みのものを Express がそのまま配信する。
+services:
+  - type: web
+    name: stage-arranger
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: TOKEN_SECRET_KEY
+        sync: false
+      - key: ALLOW_REGISTER
+        value: "false"

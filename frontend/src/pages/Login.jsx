@@ -1,8 +1,8 @@
-import { Button, TextField } from "@mui/material";
+import { TextField } from "@mui/material";
 import React, { useState } from "react";
 import { Box } from "@mui/material";
 import { LoadingButton } from "@mui/lab";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import authApi from "../api/authApi";
 const Login = () => {
   const navigate = useNavigate();
@@ -104,9 +104,6 @@ const Login = () => {
           ログイン
         </LoadingButton>
       </Box>
-      <Button component={Link} to="/register">
-        アカウントを持っていませんか？新規登録
-      </Button>
     </>
   );
 };
